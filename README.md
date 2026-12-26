@@ -1,44 +1,39 @@
 # Logisim 2.7.1 中文免 Java 版
 
-这是基于经典 **Logisim 2.7.1** 的中文版 Windows 打包项目。程序已经内置精简 Java 运行时，用户无需另外安装 Java。
+这是面向 Windows 的 Logisim 2.7.1 中文整合版。程序内置 Java 运行环境，下载后即可使用，无需在电脑上另外安装 Java。
 
 ## 下载
 
-当前推荐版本：**v2.7.1.cn-v4.2**
+当前版本：**v2.7.1.cn-v4.2**
 
-- [下载安装版 Setup](https://github.com/SecondCat/Logisim-Chinese-version/releases/download/v4.2/Logisim2.7.1.cn-v4.2-Setup.exe)
-- [下载免安装便携版 ZIP](https://github.com/SecondCat/Logisim-Chinese-version/releases/download/v4.2/Logisim2.7.1.cn-v4.2-portable.zip)
+- [Windows 安装版](https://github.com/SecondCat/Logisim-Chinese-version/releases/download/v4.2/Logisim2.7.1.cn-v4.2-Setup.exe)
+- [免安装便携版 ZIP](https://github.com/SecondCat/Logisim-Chinese-version/releases/download/v4.2/Logisim2.7.1.cn-v4.2-portable.zip)
 - [查看 v4.2 Release](https://github.com/SecondCat/Logisim-Chinese-version/releases/tag/v4.2)
 
-## 特性
+## 功能特点
 
-- 基于经典 Logisim 2.7.1 汉化版本。
 - 中文界面，电路元件支持中英文双语对照。
-- 使用 `jpackage` 打包，内置精简 Java 21 运行时。
-- 同时提供便携版和安装版，不依赖电脑上已有的 Java。
-- 安装版按当前用户安装，并创建桌面和开始菜单快捷方式。
-- 使用 Carl Burch 的原作者图标，不添加角标，不重绘。
+- 内置 Java 运行环境，不需要单独安装 Java。
+- 同时提供安装版和免安装便携版。
+- 使用 Logisim 原版图标。
 - 支持 Windows 10 / Windows 11 x64。
 
-## 两个版本怎么选
+## 使用方法
 
-| 版本 | 使用方法 |
+| 版本 | 使用方式 |
 | --- | --- |
-| 安装版 | 运行 `Logisim2.7.1.cn-v4.2-Setup.exe`，按提示安装；可从 Windows“设置 > 应用”卸载。 |
+| 安装版 | 运行 `Logisim2.7.1.cn-v4.2-Setup.exe`，按提示完成安装。安装后会创建桌面和开始菜单快捷方式，可从 Windows“设置 > 应用”卸载。 |
 | 便携版 | 解压 `Logisim2.7.1.cn-v4.2-portable.zip`，运行 `Logisim\Logisim.exe`。 |
 
-## v4.2 更新
+## 系统要求
 
-- 改用 jpackage + jlink 构建便携版和安装版。
-- 使用原始 Logisim 2.7.1 中文 JAR 与 jpackage 原生启动器。
-- 图标采用 Carl Burch 原作品，并生成 16–256 像素多尺寸 ICO。
-- 小尺寸图标使用 Windows 资源管理器兼容的 DIB/BMP 帧。
-- 修复桌面和开始菜单快捷方式没有显式引用程序图标的问题。
-- 安装版和便携版均不依赖本机 Java。
+- Windows 10 或 Windows 11，64 位。
+- 暂不支持 Windows 7 / Windows 8。
+- 当前仅提供 Windows x64 版本。
 
 ## 从源码构建
 
-环境要求：Windows 10/11 x64、PowerShell、可访问网络。首次构建会从官方来源下载固定版本的 Microsoft OpenJDK 21.0.13.1 和 WiX Toolset 3.14.1，并校验 SHA-256。
+构建环境需要 Windows 10/11 x64、PowerShell 和可访问网络的连接。首次构建会自动下载并校验所需工具。
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File .\build_logisim.ps1
@@ -51,31 +46,15 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\build_logisim.ps1
 - `SHA256SUMS.txt`
 - `BUILD-INFO.txt`
 
-`tools/`、`build/`、`dist/` 都是可重新生成的目录，不提交到 Git 仓库。
+`tools/`、`build/` 和 `dist/` 都是可重新生成的目录，不提交到 Git 仓库。
 
-## 项目结构
-
-```text
-.
-├─ Logisim.jar                  汉化后的 Logisim 2.7.1 JAR
-├─ build_logisim.ps1            便携版与安装版统一构建脚本
-├─ assets/                      原装图标源文件、PNG 帧和最终 ICO
-├─ README.md
-├─ CHANGELOG.md
-├─ THIRD-PARTY-NOTICES.md
-└─ LICENSE                      GPL v2
-```
-
-## 已知说明
+## 说明
 
 - 成品未进行代码签名，首次运行可能出现 Windows SmartScreen 提示。
-- 不支持 Windows 7 / Windows 8，请使用 Windows 10 或更高版本。
-- 当前只提供 Windows x64 构建。
+- 内置 Java 运行时的许可文件随程序一同分发。
 
 ## 许可证
 
-- Logisim 源码、汉化内容与构建脚本遵循 GPL v2，详见 `LICENSE`。
-- 原装 Logisim 图标由 Carl Burch 创作，采用 CC BY-SA 3.0，详见 `assets/ICON-SOURCE.txt`。
-- 内置 Java 运行时的许可信息随程序 `runtime/legal/` 一同分发。
-
-更多第三方组件与图标来源见 `THIRD-PARTY-NOTICES.md`。
+- Logisim 源码、汉化内容和构建脚本遵循 GPL v2，详见 `LICENSE`。
+- Logisim 原版图标由 Carl Burch 创作，采用 CC BY-SA 3.0，详见 `assets/ICON-SOURCE.txt`。
+- 更多第三方组件与图标来源见 `THIRD-PARTY-NOTICES.md`。
