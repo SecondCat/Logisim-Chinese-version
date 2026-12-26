@@ -30,20 +30,11 @@
 ## v4.2 更新
 
 - 改用 jpackage + jlink 构建便携版和安装版。
-- 使用原始 Logisim 2.7.1 中文 JAR，不再保留 v3 Python 启动器。
+- 使用原始 Logisim 2.7.1 中文 JAR 与 jpackage 原生启动器。
 - 图标采用 Carl Burch 原作品，并生成 16–256 像素多尺寸 ICO。
 - 小尺寸图标使用 Windows 资源管理器兼容的 DIB/BMP 帧。
 - 修复桌面和开始菜单快捷方式没有显式引用程序图标的问题。
 - 安装版和便携版均不依赖本机 Java。
-
-## 旧版 v3
-
-v3 是旧版 Python 启动器方案，源码和成品继续保存在原标签与原 Release 中：
-
-- [v3 发布页面](https://github.com/SecondCat/Logisim-Chinese-version/releases/tag/v3)
-- [v3 源码 ZIP](https://github.com/SecondCat/Logisim-Chinese-version/archive/refs/tags/v3.zip)
-
-v4.2 的 `main` 工作树只保留新的 jpackage 方案；`v3` 标签不会被删除或移动。
 
 ## 从源码构建
 
