@@ -1,33 +1,90 @@
-# Logisim2.7.1 免Java中文版
-如果打开软件是英文界面，依次点击左上角 File -> Preferences... -> International -> Chinese 切换为中文
+# Logisim 2.7.1 中文免 Java 版
 
-📥 GitHub下载：https://github.com/SecondCat/Logisim-Chinese-version/releases/ \
-📥 百度网盘下载：https://pan.baidu.com/s/5Rj5oSFzELQUUe2SGrBLL1Q?/   \
-🌐 CSDN：https://blog.csdn.net/m0_59667483/article/details/125941447  \
-🌐 Logisim官网：http://www.cburch.com/logisim/
+这是基于经典 **Logisim 2.7.1** 的中文版 Windows 打包项目。程序已经内置精简 Java 运行时，用户无需另外安装 Java。
 
-✨ 主要特点\
-· 免Java环境 — 内置 JRE（提取自 JDK-15.0.1），直接运行\
-· 中文汉化 — 基于官方 logisim.jar 2.7.1 版本汉化\
-· 双语对照 — 电路元件库同时显示中英文名称\
-· 双版本可选 — zip 免安装解压即用，exe 按需安装
+## 下载
 
-⚠️ 注意事项\
-系统要求:	不支持 Windows 7 / Windows 8，请使用 Windows 10 及以上\
-安全说明:	本项目无恶意代码。v3 版本通过 360 云分析（威胁分数 1.9），杀毒软件误报时请加入白名单\
-开源协议:	遵循 GPL v2（GNU General Public License Version 2, June 1991）
+当前推荐版本：**v2.7.1.cn-v4.2**
 
-📦 版本演进\
-v3：使用 Python 完全重写，避免所有C语言版本的内存安全问题，并支持直接从网络磁盘启动。\
-v2：修复了拖拽文件打开方式不支持跨盘打开的问题，并支持多文件多开。修复了可能导致内存越界访问的bug。\
-v1：初始版本。
+- [下载安装版 Setup](https://github.com/SecondCat/Logisim-Chinese-version/releases/download/v4.2/Logisim2.7.1.cn-v4.2-Setup.exe)
+- [下载免安装便携版 ZIP](https://github.com/SecondCat/Logisim-Chinese-version/releases/download/v4.2/Logisim2.7.1.cn-v4.2-portable.zip)
+- [查看 v4.2 Release](https://github.com/SecondCat/Logisim-Chinese-version/releases/tag/v4.2)
 
-📌 已知问题\
-国际化选项卡中的各语言选项显示为英文（不影响主要功能，未来不会修复）
+## 特性
 
-🛠️ 汉化方法（供二次开发参考）\
-如果您希望自行更新或调整汉化内容，可按以下步骤操作：\
-1、解包logisim.jar  \
-2、按照resources目录下所有文件夹中的格式，添加中文的.properties文件，以zh命名文件夹  \
-3、编辑\resources\logisim\settings.properties文件，添加字符zh  \
-4、打包为logisim.jar
+- 基于经典 Logisim 2.7.1 汉化版本。
+- 中文界面，电路元件支持中英文双语对照。
+- 使用 `jpackage` 打包，内置精简 Java 21 运行时。
+- 同时提供便携版和安装版，不依赖电脑上已有的 Java。
+- 安装版按当前用户安装，并创建桌面和开始菜单快捷方式。
+- 使用 Carl Burch 的原作者图标，不添加角标，不重绘。
+- 支持 Windows 10 / Windows 11 x64。
+
+## 两个版本怎么选
+
+| 版本 | 使用方法 |
+| --- | --- |
+| 安装版 | 运行 `Logisim2.7.1.cn-v4.2-Setup.exe`，按提示安装；可从 Windows“设置 > 应用”卸载。 |
+| 便携版 | 解压 `Logisim2.7.1.cn-v4.2-portable.zip`，运行 `Logisim\Logisim.exe`。 |
+
+## v4.2 更新
+
+- 改用 jpackage + jlink 构建便携版和安装版。
+- 使用原始 Logisim 2.7.1 中文 JAR，不再保留 v3 Python 启动器。
+- 图标采用 Carl Burch 原作品，并生成 16–256 像素多尺寸 ICO。
+- 小尺寸图标使用 Windows 资源管理器兼容的 DIB/BMP 帧。
+- 修复桌面和开始菜单快捷方式没有显式引用程序图标的问题。
+- 安装版和便携版均不依赖本机 Java。
+
+## 旧版 v3
+
+v3 是旧版 Python 启动器方案，源码和成品继续保存在原标签与原 Release 中：
+
+- [v3 发布页面](https://github.com/SecondCat/Logisim-Chinese-version/releases/tag/v3)
+- [v3 源码 ZIP](https://github.com/SecondCat/Logisim-Chinese-version/archive/refs/tags/v3.zip)
+
+v4.2 的 `main` 工作树只保留新的 jpackage 方案；`v3` 标签不会被删除或移动。
+
+## 从源码构建
+
+环境要求：Windows 10/11 x64、PowerShell、可访问网络。首次构建会从官方来源下载固定版本的 Microsoft OpenJDK 21.0.13.1 和 WiX Toolset 3.14.1，并校验 SHA-256。
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\build_logisim.ps1
+```
+
+构建完成后，成品位于 `dist/`：
+
+- `Logisim2.7.1.cn-v4.2-Setup.exe`
+- `Logisim2.7.1.cn-v4.2-portable.zip`
+- `SHA256SUMS.txt`
+- `BUILD-INFO.txt`
+
+`tools/`、`build/`、`dist/` 都是可重新生成的目录，不提交到 Git 仓库。
+
+## 项目结构
+
+```text
+.
+├─ Logisim.jar                  汉化后的 Logisim 2.7.1 JAR
+├─ build_logisim.ps1            便携版与安装版统一构建脚本
+├─ assets/                      原装图标源文件、PNG 帧和最终 ICO
+├─ README.md
+├─ CHANGELOG.md
+├─ THIRD-PARTY-NOTICES.md
+└─ LICENSE                      GPL v2
+```
+
+## 已知说明
+
+- 成品未进行代码签名，首次运行可能出现 Windows SmartScreen 提示。
+- 不支持 Windows 7 / Windows 8，请使用 Windows 10 或更高版本。
+- 当前只提供 Windows x64 构建。
+
+## 许可证
+
+- Logisim 源码、汉化内容与构建脚本遵循 GPL v2，详见 `LICENSE`。
+- 原装 Logisim 图标由 Carl Burch 创作，采用 CC BY-SA 3.0，详见 `assets/ICON-SOURCE.txt`。
+- 内置 Java 运行时的许可信息随程序 `runtime/legal/` 一同分发。
+
+更多第三方组件与图标来源见 `THIRD-PARTY-NOTICES.md`。

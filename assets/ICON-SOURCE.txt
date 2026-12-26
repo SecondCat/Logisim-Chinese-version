@@ -1,0 +1,30 @@
+Logisim icon source and attribution
+==================================
+
+Original artwork author:
+  Carl Burch
+
+Original vector source:
+  https://commons.wikimedia.org/wiki/File:Logisim-icon.svg
+  https://upload.wikimedia.org/wikipedia/commons/b/ba/Logisim-icon.svg
+
+License:
+  Creative Commons Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0)
+  https://creativecommons.org/licenses/by-sa/3.0/
+
+Original SVG SHA-256:
+  0247319450CBA5C826357DB23E2B491894062B87D587A79C0F2201BAFA625997
+
+Use in this package:
+  - assets/Logisim-icon-original.svg is the unmodified original SVG.
+  - The 32, 40 and 256 pixel PNG frames are direct renders of that SVG.
+    Only the SVG viewport/size was adjusted while rendering; the artwork,
+    colors, proportions and shapes were not changed.
+  - The 16, 20, 24, 48, 64 and 128 pixel frames are extracted unmodified
+    from the stock icon resources inside Logisim 2.7.1's Logisim.jar.
+  - assets/Logisim.ico is the compiled nine-frame Windows icon used by the
+    portable launcher, installer, shortcuts and executable resources.
+    Frames below 256 pixels use the standard 32-bit DIB/BMP representation
+    required by Windows Explorer; the 256 pixel frame uses PNG compression.
+
+No Photoshop edits, badges, recoloring or redrawing are included.

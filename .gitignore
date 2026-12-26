@@ -1,0 +1,6 @@
+/tools/
+/build/
+/dist/
+/.vs/
+/.idea/
+*.tmp
